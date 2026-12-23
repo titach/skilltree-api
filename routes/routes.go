@@ -18,9 +18,13 @@ func Routes(db *pgxpool.Pool) {
 	}))
 	handlers.GetLearningPaths(r, db)
 	handlers.BuildLearningPath(r, db)
+	handlers.EditLearningPath(r, db)
+	handlers.RemoveLearningPath(r, db)
 
 	handlers.GetSkills(r, db)
 	handlers.BuildSkills(r, db)
+
+	handlers.EditProgressSkill(r, db)
 	
 	r.Run()
 }

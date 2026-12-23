@@ -28,3 +28,21 @@ func BuildLearningPath(r *gin.Engine, db *pgxpool.Pool) {
 		})
 	})
 }
+
+func EditLearningPath(r *gin.Engine, db *pgxpool.Pool)  {
+	r.PUT("paths/:id", func(ctx *gin.Context) {
+		status, msg := repository.UpdatePath(ctx, db)
+		ctx.JSON(status, gin.H{
+			"message": msg,
+		})
+	})
+}
+
+func RemoveLearningPath(r *gin.Engine, db *pgxpool.Pool)  {
+	r.DELETE("paths/:id", func(ctx *gin.Context) {
+		status, msg := repository.DeletePath(ctx, db)
+		ctx.JSON(status, gin.H{
+			"message": msg,
+		})
+	})
+}

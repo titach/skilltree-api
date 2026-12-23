@@ -50,10 +50,27 @@ func CreatePath(c *gin.Context, db *pgxpool.Pool) (int, string, int) {
 	return 201, "Learning path created successfully", id
 }
 
-// func UpdatePath(c *gin.Context, db *pgxpool.Pool) (int, string) {
-	
-// }
+func UpdatePath(c *gin.Context, db *pgxpool.Pool) (int, string) {
+	name, err := pathRequest(c)
+	if err != nil {
+		return 400, name
+	}
 
-// func DeletePath(c *gin.Context, db *pgxpool.Pool) (int, string) {
+	id := c.Param("id")
 	
-// }
+	_, err = db.Exec(c.Request.Context(), "UPDATE paths SET name=$1 where id=$2", name, id)
+	if err != nil {
+		return 500, "Failed to edit learning path"
+	}
+	return 200, "Learning path updated successfully"
+}
+
+func DeletePath(c *gin.Context, db *pgxpool.Pool) (int, string) {
+	id := c.Param("id")
+
+	_, err := db.Exec(c.Request.Context(), "DELETE FROM paths where id=$1", id)
+	if err != nil {
+		return 500, "Failed to remove learning path"
+	}
+	return 200, "Learning path deleted successfully"
+}
