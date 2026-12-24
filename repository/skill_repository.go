@@ -8,10 +8,30 @@ import (
 
 func skillsRequest(c *gin.Context) (any, error) {
 	var input []model.Skill
-
+	
 	err := c.ShouldBindJSON(&input)
 	if err != nil {
 		return "Invalid request", err
+	}
+	return input, nil
+}
+
+func skillUpdateRequest(c *gin.Context) (model.SkillUpdate, error) {
+	var input model.SkillUpdate
+	
+	err := c.ShouldBindJSON(&input)
+	if err != nil {
+		return input, err
+	}
+	return input, nil
+}
+
+func skillDeleteRequest(c *gin.Context) (model.SkillDelete, error) {
+	var input model.SkillDelete
+	
+	err := c.ShouldBindJSON(&input)
+	if err != nil {
+		return input, err
 	}
 	return input, nil
 }
@@ -57,4 +77,36 @@ func CreateSkills(c *gin.Context, db *pgxpool.Pool) (int, any) {
 		return 500, "Failed to add skills"
 	}
 	return 201, "Skills added successfully"
+}
+
+func UpdateSkill(c *gin.Context, db *pgxpool.Pool) (int, string) {
+	id := c.Param("id")
+	skill, err := skillUpdateRequest(c)
+	if err != nil {
+		return 400, "Invalid request"
+	}
+
+	_, err = db.Exec(c.Request.Context(), 
+	"UPDATE skills SET name=$1 where path_id=$2 and name=$3", 
+	skill.New, id, skill.Name)
+	if err != nil {
+		return 500, "Failed to edit skill"
+	}
+	return 200, "Skill updated successfully"
+}
+
+func DeleteSkill(c *gin.Context, db *pgxpool.Pool) (int, string) {
+	id := c.Param("id")
+	skill, err := skillDeleteRequest(c)
+	if err != nil {
+		return 400, "Invalid request"
+	}
+
+	_, err = db.Exec(c.Request.Context(), 
+	"DELETE FROM skills where path_id=$1 and name=$2", 
+	id, skill.Name)
+	if err != nil {
+		return 500, "Failed to remove skill"
+	}
+	return 200, "Skill deleted successfully"
 }

@@ -13,7 +13,7 @@ func Routes(db *pgxpool.Pool) {
 	r := gin.Default()
 	r.Use(cors.New(cors.Config{
 		AllowOrigins: []string{os.Getenv("FRONTEND_ORIGIN")},
-		AllowMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowMethods: []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
 		AllowHeaders: []string{"Origin", "Content-Type", "Authorization"},
 	}))
 	handlers.GetLearningPaths(r, db)
@@ -23,8 +23,10 @@ func Routes(db *pgxpool.Pool) {
 
 	handlers.GetSkills(r, db)
 	handlers.BuildSkills(r, db)
+	handlers.EditSkill(r, db)
+	handlers.RemoveSkill(r, db)
 
 	handlers.EditProgressSkill(r, db)
-	
+
 	r.Run()
 }

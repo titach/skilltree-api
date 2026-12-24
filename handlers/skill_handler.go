@@ -27,3 +27,21 @@ func BuildSkills(r *gin.Engine, db *pgxpool.Pool) {
 		})
 	})
 }
+
+func EditSkill(r *gin.Engine, db *pgxpool.Pool) {
+	r.PUT("paths/:id/skills", func(ctx *gin.Context) {
+		status, msg := repository.UpdateSkill(ctx, db)
+		ctx.JSON(status, gin.H{
+			"message": msg,
+		})
+	})
+}
+
+func RemoveSkill(r *gin.Engine, db *pgxpool.Pool)  {
+	r.DELETE("paths/:id/skills", func(ctx *gin.Context) {
+		status, msg := repository.DeleteSkill(ctx, db)
+		ctx.JSON(status, gin.H{
+			"message": msg,
+		})
+	})
+}
